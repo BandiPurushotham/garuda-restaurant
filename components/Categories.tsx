@@ -2,35 +2,27 @@
 
 interface Props {
   active: string;
-  setActive: (value: string) => void;
+  setActive: (category: string) => void;
 }
 
 export default function Categories({ active, setActive }: Props) {
 
-  const categories = [
-    "All",
-    "Veg",
-    "Non-Veg",
-    "Starters",
-    "Drinks"
-  ];
+  const categories = ["All", "Veg", "Non-Veg", "Starters", "Drinks"];
 
   return (
-    <div className="flex gap-3 overflow-x-auto py-4">
+    <div className="flex gap-2 overflow-x-auto p-3">
 
-      {categories.map((category) => (
+      {categories.map((cat) => (
         <button
-          key={category}
-          onClick={() => setActive(category)}
-          className={`px-4 py-2 rounded-full whitespace-nowrap transition 
-          
-          ${
-            active === category
-              ? "bg-yellow-500 text-black"
-              : "bg-white text-gray-700 border"
+          key={cat}
+          onClick={() => setActive(cat)}
+          className={`px-4 py-1 rounded shadow whitespace-nowrap ${
+            active === cat
+              ? "bg-black text-white"
+              : "bg-white text-black"
           }`}
         >
-          {category}
+          {cat}
         </button>
       ))}
 

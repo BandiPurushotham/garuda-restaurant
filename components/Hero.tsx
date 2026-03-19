@@ -1,9 +1,15 @@
 "use client";
 
+interface Props {
+  search: string;
+  setSearch: (value: string) => void;
+}
+
 import { Search } from "lucide-react";
 import { useState } from "react";
 
 export default function Hero() {
+    
   const [search, setSearch] = useState("");
 
   return (
@@ -33,19 +39,7 @@ export default function Hero() {
         </p>
 
         {/* Search bar */}
-        <div className="mt-6 flex items-center bg-white rounded-xl overflow-hidden shadow-lg max-w-xl mx-auto">
-
-          <Search className="ml-3 text-gray-500" size={20} />
-
-          <input
-            type="text"
-            placeholder="Search for food..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full px-3 py-3 outline-none text-black"
-          />
-
-        </div>
+        
 
       </div>
     </section>
